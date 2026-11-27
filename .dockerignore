@@ -11,3 +11,9 @@ env
 tests
 scripts
 *.md
+# 本机自检用的用户态依赖/浏览器自动化产物，不能进镜像构建上下文
+.pylibs
+node_modules
+e2e-shots
+playwright-report
+test-results

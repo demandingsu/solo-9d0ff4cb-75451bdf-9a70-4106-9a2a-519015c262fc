@@ -1,0 +1,26 @@
+{
+  "title": "换表同编号验证表（检查 id 与样例 C1/C2 相同）",
+  "restart_seconds": 5,
+  "faults": [
+    {"id": "G1", "name": "新表故障甲", "hint": "新表处置甲"},
+    {"id": "G2", "name": "新表故障乙", "hint": "新表处置乙"}
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "name": "新表第一项·恰好沿用 C1 编号",
+      "phase": "pre",
+      "seconds": 3,
+      "options": ["alpha", "beta"],
+      "expected": {"G1": "alpha", "G2": "beta"}
+    },
+    {
+      "id": "C2",
+      "name": "新表第二项·恰好沿用 C2 编号",
+      "phase": "pre",
+      "seconds": 4,
+      "options": ["one", "two"],
+      "expected": {"G1": "one", "G2": "two"}
+    }
+  ]
+}

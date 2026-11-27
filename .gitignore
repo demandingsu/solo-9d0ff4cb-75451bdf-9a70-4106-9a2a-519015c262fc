@@ -5,3 +5,6 @@ __pycache__/
 venv/
 *.egg-info/
 .DS_Store
+# 沙箱内无 root 时自建的用户态依赖目录
+.pylibs/
+node_modules/

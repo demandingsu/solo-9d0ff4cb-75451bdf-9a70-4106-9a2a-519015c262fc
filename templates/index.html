@@ -38,6 +38,7 @@
         <div class="card-head">
           <h2>故障 — 检查预期读数矩阵</h2>
           <p id="table-meta" class="muted"></p>
+          <div id="analysis-pill-slot" class="analysis-pill-slot"></div>
         </div>
         <div id="matrix-slot" class="table-scroll">
           <p class="loading">正在载入故障表…</p>
@@ -54,7 +55,7 @@
         <ol>
           <li>先在矩阵左侧录入<strong>重启前检查</strong>的实测读数；直接修改旧读数即可更正，不会影响其他读数或重启状态。</li>
           <li>需要时<strong>登记一次重启</strong>，重启耗时计入总时间；重启后不能再补做重启前检查。</li>
-          <li>按顶部推荐执行，每录入一条读数，推荐会即时调整。</li>
+          <li>按顶部推荐执行；读数保存后立即确认，推荐在后台另行计算，连续补录时只会按最后保存的状态出建议。</li>
           <li>只剩一种故障时直接报结果；读数无匹配时请核对；无法保证查明时会列出仍分不清的故障组。</li>
         </ol>
       </section>

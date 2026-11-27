@@ -248,3 +248,64 @@ tbody.row-invalid td.entry-cell { background: #fff5f5; }
   .layout { grid-template-columns: 1fr; }
   .side-col { position: static; }
 }
+
+/* ---------- 异步计算状态：药丸 / spinner / 骨架条 ---------- */
+.analysis-pill-slot { margin-top: 8px; min-height: 26px; }
+.analysis-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; font-weight: 600; line-height: 1;
+  padding: 7px 12px; border-radius: 999px; border: 1px solid transparent;
+}
+.pill-busy { background: var(--blue-bg); color: #1d4ed8; border-color: var(--blue-line); }
+.pill-ready { background: var(--green-bg); color: var(--green); border-color: var(--green-line); }
+.pill-error {
+  background: var(--red-bg); color: var(--red); border-color: var(--red-line);
+  cursor: pointer; font-family: inherit;
+}
+.pill-error:hover { background: #fee2e2; }
+
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2.5px solid rgba(37, 99, 235, .25);
+  border-top-color: var(--blue);
+  display: inline-block; animation: spin .7s linear infinite;
+  flex: 0 0 auto;
+}
+.spinner-sm { width: 13px; height: 13px; border-width: 2px; vertical-align: -2px; margin-right: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.inline-busy { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-size: inherit; }
+
+.rec-computing h2 { color: #1e40af; }
+.rec-computing .spinner { width: 22px; height: 22px; border-width: 3px; }
+.skeleton-bar {
+  height: 12px; border-radius: 6px; margin: 10px 0;
+  background: linear-gradient(90deg, #dbeafe 25%, #eff6ff 37%, #dbeafe 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease infinite;
+}
+.skeleton-bar.w80 { width: 80%; }
+.skeleton-bar.w55 { width: 55%; }
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.rec-error .err-detail {
+  background: #fff; border: 1px solid var(--red-line); color: var(--red);
+  border-radius: 8px; padding: 8px 12px; font-size: 12.5px;
+  max-width: 100%; overflow-x: auto; white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+
+/* ---------- 行内保存确认 ---------- */
+.save-state-line { min-height: 18px; margin-top: 3px; }
+.save-state {
+  display: inline-block; font-size: 12px; font-weight: 600;
+  transition: opacity .6s ease;
+}
+.save-state:empty { display: none; }
+.save-state.saving { color: var(--muted); font-weight: 500; }
+.save-state.saved { color: var(--green); }
+.save-state.saved.faded { opacity: .45; }
+.save-state.error { color: var(--red); }
